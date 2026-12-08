@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-ink: #0f1a14;
+  --color-cream: #f5f6f4; /* neutral mist: panels, cards, phone screens. Page background is white. */
+  --color-leaf: #2f7d4f;
+  --color-leaf-dark: #23603c;
+  --color-leaf-light: #8fd3a8; /* leaf for text on ink backgrounds */
+  --color-citrus: #ff6b2c;
+  --color-citrus-dark: #e85a1d;
+  --color-wheat: #e9d8a6;
+  --color-slate-blue: #2b4c7e;
+  --color-slate-blue-light: #a9c3ea; /* slate-blue for text on ink backgrounds */
+
+  /* Fonts (CSS variables set by next/font in app/layout.tsx) */
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(15 26 20 / 0.04), 0 6px 20px -10px rgb(15 26 20 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(15 26 20 / 0.05), 0 24px 48px -16px rgb(15 26 20 / 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* keep anchored sections clear of the sticky nav */
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Visible, consistent focus ring for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--color-citrus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgb(15 26 20 / 0.6);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+}
