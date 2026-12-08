@@ -5,11 +5,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { nav } from "@/content/home";
 import { site } from "@/content/site";
 import { DemoButton } from "@/components/demo/DemoButton";
-import { NewBadge } from "@/components/ui/Badges";
 import { Logo } from "@/components/ui/Logo";
 import { btn } from "@/components/ui/styles";
 
-type NavItem = { label: string; href: string; desc: string; isNew?: boolean };
+type NavItem = { label: string; href: string; desc: string };
 
 function MenuColumn({
   title,
@@ -31,10 +30,7 @@ function MenuColumn({
         {items.map((i) => (
           <li key={i.label}>
             <a href={i.href} onClick={onNavigate} className="block rounded-xl px-3 py-2 hover:bg-cream">
-              <span className="flex items-center gap-2 font-medium">
-                {i.label}
-                {i.isNew && <NewBadge />}
-              </span>
+              <span className="block font-medium">{i.label}</span>
               <span className="block text-sm text-ink/70">{i.desc}</span>
             </a>
           </li>

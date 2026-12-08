@@ -89,7 +89,6 @@ Every proof entry in `content/home.ts` has a `placeholder` flag. `placeholder: t
 - [ ] `site.loginHref` — app login URL
 
 ### Placeholder proof (`content/home.ts`) — all currently fictional
-- [ ] `hero.rating` — "4.9 from independent grocers"
 - [ ] `results.items` — 8 customer result cards (stores, owners, metrics)
 - [ ] `testimonials.items` — 9 testimonials
 - [ ] Review badges row in `components/Testimonials.tsx` — add real G2/Capterra badges once earned (never before)

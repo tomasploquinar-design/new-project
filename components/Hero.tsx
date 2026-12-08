@@ -1,7 +1,5 @@
-import { Star } from "lucide-react";
 import type { ReactNode } from "react";
 import { hero } from "@/content/home";
-import { IllustrativeLabel } from "@/components/ui/Badges";
 import { StoreReport } from "./hero/StoreReport";
 import { Typewriter } from "./hero/Typewriter";
 
@@ -20,20 +18,9 @@ function highlight(text: string, phrases: string[]): ReactNode[] {
 }
 
 export function Hero() {
-  const { rating } = hero;
   const intro = (
     <div className="mx-auto max-w-[1040px] text-center">
-      <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[15px] font-medium text-ink/75">
-        <span className="font-semibold text-ink">{rating.score}</span>
-        <span className="flex" aria-hidden="true">
-          {Array.from({ length: 5 }, (_, i) => (
-            <Star key={i} className="h-4 w-4 fill-ink text-ink" />
-          ))}
-        </span>
-        <span>{rating.label}</span>
-        {rating.placeholder && <IllustrativeLabel />}
-      </p>
-      <h1 className="mt-6 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-[56px] lg:text-[76px] xl:text-[88px]">
+      <h1 className="font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-[56px] lg:text-[76px] xl:text-[88px]">
         {hero.titleLead}
         {/* Fixed-height line so the changing word never shifts the layout. */}
         <span className="block min-h-[2.2em] text-brand-dark sm:min-h-[1.1em] sm:whitespace-nowrap">

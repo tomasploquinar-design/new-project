@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import { pillars } from "@/content/home";
-import { NewBadge } from "@/components/ui/Badges";
 import { Eyebrow, H2, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { PriceTableMini, StorefrontMini } from "@/components/mockups/PillarMockups";
@@ -12,8 +11,8 @@ const accents = {
 
 export function Pillars() {
   const cards = [
-    { key: "grow" as const, data: pillars.grow, mockup: <StorefrontMini />, isNew: false },
-    { key: "operate" as const, data: pillars.operate, mockup: <PriceTableMini />, isNew: true },
+    { key: "grow" as const, data: pillars.grow, mockup: <StorefrontMini /> },
+    { key: "operate" as const, data: pillars.operate, mockup: <PriceTableMini /> },
   ];
   return (
     <Section tone="white" labelledBy="pillars-title">
@@ -22,7 +21,7 @@ export function Pillars() {
         <H2 id="pillars-title">{pillars.title}</H2>
       </div>
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
-        {cards.map(({ key, data, mockup, isNew }, i) => {
+        {cards.map(({ key, data, mockup }, i) => {
           const a = accents[key];
           return (
             <Reveal key={key} delay={i * 0.1}>
@@ -31,7 +30,6 @@ export function Pillars() {
                 <div className="flex flex-1 flex-col p-6 md:p-8">
                   <div className="flex items-center gap-2">
                     <p className={`text-sm font-bold uppercase tracking-[0.14em] ${a.link}`}>{data.name}</p>
-                    {isNew && <NewBadge />}
                   </div>
                   <h3 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-tight">{data.title}</h3>
                   <p className="mt-3 text-ink/80">{data.body}</p>

@@ -59,7 +59,7 @@ export interface Faq {
 }
 
 export const announcement = {
-  text: "New: the Sourcing Agent — compare every supplier and place all your orders in one place",
+  text: "Meet the Sourcing Agent — compare every supplier and place all your orders in one place",
   href: "#operate",
 };
 
@@ -78,7 +78,7 @@ export const nav = {
   operate: {
     title: "Run your store",
     items: [
-      { label: "Sourcing Agent", href: "#operate", desc: "Places all your orders for you", isNew: true },
+      { label: "Sourcing Agent", href: "#operate", desc: "Places all your orders for you" },
       { label: "Supplier Price Compare", href: "#operate", desc: "Every source, side by side" },
       { label: "Central Ordering", href: "#operate-features", desc: "Every supplier, one screen" },
       { label: "Smart Reordering", href: "#operate-features", desc: "Right quantities, less shrink" },
@@ -98,11 +98,6 @@ export const cta = {
 };
 
 export const hero = {
-  rating: {
-    score: "4.9",
-    label: "from independent retailers",
-    placeholder: true, // TODO: replace with a real, sourced rating
-  } satisfies Rating,
   titleLead: "The AI platform for",
   /** Typewriter sequence — every type of independent food retailer we serve. */
   storeTypes: [

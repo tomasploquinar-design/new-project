@@ -1,6 +1,5 @@
 import { Handshake, Layers, LineChart, RefreshCcw } from "lucide-react";
 import { operate } from "@/content/home";
-import { NewBadge } from "@/components/ui/Badges";
 import { Eyebrow, H2, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { PriceCompareDemo } from "./operate/PriceCompareDemo";
@@ -13,7 +12,6 @@ export function OperateDeepDive() {
       <div className="max-w-3xl">
         <div className="flex items-center gap-2">
           <Eyebrow tone="light">{operate.eyebrow}</Eyebrow>
-          <NewBadge className="mb-3" />
         </div>
         <H2 id="operate-title">{operate.title}</H2>
         <p className="mt-4 text-lg text-cream/85">{operate.sub}</p>
