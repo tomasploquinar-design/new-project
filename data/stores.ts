@@ -8,12 +8,6 @@ export interface MockStore {
   supplierSavings: number; // est. $/mo supplier savings
 }
 
-export const sampleReport: Omit<MockStore, "id" | "name" | "city"> = {
-  score: 41,
-  missingSales: 18400,
-  supplierSavings: 3150,
-};
-
 export const stores: MockStore[] = [
   { id: "s1", name: "Hilltop Market", city: "Asheville, NC", score: 38, missingSales: 21300, supplierSavings: 3400 },
   { id: "s2", name: "Riverbend Foods", city: "Dubuque, IA", score: 52, missingSales: 14800, supplierSavings: 4200 },

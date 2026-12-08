@@ -17,10 +17,24 @@ npm start          # serve the production build
 ## Deploy to Vercel
 
 1. Push this repo to GitHub.
-2. In Vercel: **Add New → Project**, import the repo. The framework preset is detected as Next.js; no settings or env vars are needed.
+2. In Vercel: **Add New → Project**, import the repo. The framework preset is detected as Next.js; no settings are needed. Add `GOOGLE_MAPS_API_KEY` for live store search (see below).
 3. Add your domain under **Settings → Domains**, then set `site.url` in `content/site.ts` to match (used for canonical, Open Graph and JSON-LD URLs).
 
 Or from the CLI: `npx vercel` (preview) and `npx vercel --prod`.
+
+## Google Places (Free Store Report search)
+
+The hero search box looks up real businesses with the **Google Places API (New)**. The key stays on the server: the browser calls `app/api/places/autocomplete` and `app/api/places/details`, which forward to Google.
+
+1. In Google Cloud, enable **Places API (New)** and create an API key.
+2. Restrict the key: *API restrictions* → Places API (New) only. Set a daily quota cap too.
+3. Add it as `GOOGLE_MAPS_API_KEY`:
+   - locally in `.env.local`
+   - on Vercel: `vercel env add GOOGLE_MAPS_API_KEY production`, then redeploy
+
+Without the key, the search box falls back to the fictional demo stores in `data/stores.ts`.
+
+How the report uses it: the Online Visibility Score is computed from the store's real Google listing (website, reviews, rating, hours, photos, delivery/takeout) in `lib/report-score.ts`. The dollar figures are still rough estimates.
 
 ## Where to edit things
 
@@ -42,7 +56,7 @@ app/page.tsx                 assembles the sections below
 components/
   AnnouncementBar.tsx        1  citrus bar → #operate
   Nav.tsx                    2  sticky nav, Product mega-menu, mobile drawer
-  Hero.tsx                   3  headline + hero/StoreReport (typeahead, loading steps) + hero/ReportPhone
+  Hero.tsx                   3  headline + hero/StoreReport (typeahead, loading steps) + hero/ReportCard (inline result) + hero/PlatformPanels (Grow / Operate)
   MarketStats.tsx            4  3 sourced market stats (ink)
   Pillars.tsx                5  GROW / OPERATE cards
   ResultsCarousel.tsx        6  customer results, snap-scroll carousel
@@ -88,6 +102,8 @@ Every proof entry in `content/home.ts` has a `placeholder` flag. `placeholder: t
 - [ ] `components/Integrations.tsx` — swap text pills for partner logos once partnerships are confirmed
 - [ ] FAQ answer on POS integrations — name the supported POS systems once confirmed
 
+- [ ] `GOOGLE_MAPS_API_KEY` — add to Vercel (see "Google Places" above); show Google attribution per Places policy
+
 ### Links still pointing to `#`
 - [ ] `pricing.href` ("See pricing")
 - [ ] `results.items[].storyHref` ("Read the story")
@@ -102,7 +118,7 @@ Every proof entry in `content/home.ts` has a `placeholder` flag. `placeholder: t
 - [ ] SoftwareApplication: `offers` is set to $199/month — keep it in sync with `site.price`; add `aggregateRating` only when ratings are real
 
 ### Demo data (fine to keep, but review)
-- [ ] `data/stores.ts` and `data/supplier-prices.ts` — fictional stores, suppliers and prices; labelled "Sample report" / "Demo data" in the UI
+- [ ] `data/stores.ts` and `data/supplier-prices.ts` — fictional stores, suppliers and prices; labelled "Demo data" in the UI
 
 ## Notes
 

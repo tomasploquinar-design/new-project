@@ -118,6 +118,8 @@ export const hero = {
     "farm stores",
   ],
   sub: "Sell more online and buy smarter from your suppliers — in one simple platform.",
+  /** Phrases in `sub` that get the highlight treatment. */
+  subHighlights: ["more online", "buy smarter"],
   searchLabel: "Search your store name",
   searchPlaceholder: "e.g. Hilltop Market",
   fine: "Free. Takes 30 seconds. No credit card.",
@@ -127,8 +129,8 @@ export const hero = {
     "Estimating supplier savings…",
   ],
   report: {
-    sampleLabel: "Sample report",
     resultLabel: "Estimate · demo data",
+    liveLabel: "From your Google listing",
     scoreTitle: "Online Visibility Score",
     missingLabel: "Est. online sales you're missing",
     savingsLabel: "Est. supplier savings found",
@@ -161,6 +163,32 @@ export const market = {
     },
   ] satisfies MarketStat[],
   closing: "The gap is your opportunity. Retailer.com closes it.",
+};
+
+/** The two hero panels under the search box: what we actually do for the store. */
+export const heroPlatform = {
+  grow: {
+    name: "Grow",
+    title: "We build and run your online store.",
+    body: "Built, launched and managed for you.",
+    items: [
+      { title: "Website & app", body: "Your branded store with pickup and delivery. No marketplace fees." },
+      { title: "Google & SEO", body: "Show up first when neighbors search nearby." },
+      { title: "Smart marketing", body: "Emails, texts and Instagram posts, written for you." },
+      { title: "24/7 chatbot", body: "Answers shopper questions, day and night." },
+    ],
+  },
+  operate: {
+    name: "Operate",
+    title: "Your AI agent runs your buying.",
+    body: "A Sourcing Agent that works on your inventory every day.",
+    items: [
+      { title: "Best prices", body: "Compares every supplier to find the best deal on each item." },
+      { title: "Auto-ordering", body: "Places orders across all suppliers from one screen. You approve." },
+      { title: "Inventory tracking", body: "Knows what's in stock, on the way and running low." },
+      { title: "Claims handled", body: "Catches shorts, damages and price errors, then files credits." },
+    ],
+  },
 };
 
 export const pillars = {

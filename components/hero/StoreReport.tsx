@@ -1,16 +1,31 @@
 "use client";
 
-import { ArrowUpRight, Loader2, Search } from "lucide-react";
+import { ArrowUpRight, Loader2, MapPin, Search } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { cta, hero } from "@/content/home";
-import { sampleReport, stores, type MockStore } from "@/data/stores";
+import { stores } from "@/data/stores";
 import { btn } from "@/components/ui/styles";
-import { ReportPhone, type ReportData } from "./ReportPhone";
+import { reportFromPlace } from "@/lib/report-score";
+import type { PlaceSuggestion } from "@/app/api/places/autocomplete/route";
+import type { PlaceSignals } from "@/app/api/places/details/route";
+import { PlatformPanels } from "./PlatformPanels";
+import { ReportCard, type ReportData } from "./ReportCard";
 
 type Phase = "idle" | "loading" | "done";
+/** "google" = live Places lookups; "mock" = no API key configured, use the fictional demo stores. */
+type Source = "google" | "mock";
 const STEP_MS = 700;
+const DEBOUNCE_MS = 250;
 
-/** Deterministic pseudo-estimate for store names that aren't in the mock list. */
+interface Option {
+  id: string;
+  name: string;
+  sub: string;
+  placeId?: string;
+  report?: ReportData;
+}
+
+/** Deterministic pseudo-estimate for store names we can't look up. */
 function estimateFor(name: string): ReportData {
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -22,33 +37,89 @@ function estimateFor(name: string): ReportData {
   };
 }
 
+const mockOptions: Option[] = stores.map((s) => ({
+  id: s.id,
+  name: s.name,
+  sub: s.city,
+  report: { storeName: s.name, score: s.score, missingSales: s.missingSales, supplierSavings: s.supplierSavings },
+}));
+
+async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<{ status: number; data: T | null }> {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
+  return { status: res.status, data: (await res.json().catch(() => null)) as T | null };
+}
+
 export function StoreReport({ intro }: { intro: ReactNode }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [selected, setSelected] = useState<MockStore | null>(null);
+  const [selected, setSelected] = useState<Option | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [step, setStep] = useState(0);
   const [error, setError] = useState("");
-  const [report, setReport] = useState<ReportData>({ storeName: null, ...sampleReport });
+  const [report, setReport] = useState<ReportData | null>(null);
+  const [source, setSource] = useState<Source>("google");
+  const [remote, setRemote] = useState<{ q: string; options: Option[] }>({ q: "", options: [] });
+  const [searching, setSearching] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const timers = useRef<number[]>([]);
+  const sessionToken = useRef<string | null>(null);
   const uid = useId();
   const listId = `${uid}-list`;
   const optId = (i: number) => `${uid}-opt-${i}`;
 
-  const matches = useMemo(() => {
+  const mockMatches = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return stores.slice(0, 6);
-    return stores.filter((s) => s.name.toLowerCase().includes(q) || s.city.toLowerCase().includes(q)).slice(0, 6);
+    if (!q) return mockOptions.slice(0, 6);
+    return mockOptions.filter((o) => o.name.toLowerCase().includes(q) || o.sub.toLowerCase().includes(q)).slice(0, 6);
   }, [query]);
+
+  const trimmed = query.trim();
+  const wantsLookup = source === "google" && trimmed.length >= 2 && !(selected && selected.name === trimmed);
+  // Only show Google results that belong to what's currently typed.
+  const matches = source === "mock" ? mockMatches : wantsLookup && remote.q === trimmed ? remote.options : [];
+  const isSearching = searching && wantsLookup;
+
+  // Live Google Places lookups, debounced. Falls back to demo stores if the server has no API key.
+  useEffect(() => {
+    if (!wantsLookup) return;
+    const q = trimmed;
+    const ctrl = new AbortController();
+    const id = window.setTimeout(async () => {
+      sessionToken.current ??= crypto.randomUUID();
+      setSearching(true);
+      try {
+        const { status, data } = await postJson<{ suggestions?: PlaceSuggestion[] }>(
+          "/api/places/autocomplete",
+          { input: q, sessionToken: sessionToken.current },
+          ctrl.signal,
+        );
+        if (status === 503) {
+          setSource("mock");
+          return;
+        }
+        setRemote({
+          q,
+          options: (data?.suggestions ?? []).map((sg) => ({ id: sg.placeId, placeId: sg.placeId, name: sg.name, sub: sg.address })),
+        });
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") setRemote({ q, options: [] });
+      } finally {
+        if (!ctrl.signal.aborted) setSearching(false);
+      }
+    }, DEBOUNCE_MS);
+    return () => {
+      ctrl.abort();
+      window.clearTimeout(id);
+    };
+  }, [trimmed, wantsLookup]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  function choose(s: MockStore) {
-    setSelected(s);
-    setQuery(s.name);
+  function choose(o: Option) {
+    setSelected(o);
+    setQuery(o.name);
     setOpen(false);
     setActive(-1);
     setError("");
@@ -71,7 +142,31 @@ export function StoreReport({ intro }: { intro: ReactNode }) {
     }
   }
 
-  function onSubmit(e: FormEvent) {
+  /** Resolve the report for whatever is in the box: a Google place, a demo store, or a name-only estimate. */
+  async function buildReport(name: string): Promise<ReportData> {
+    const pick =
+      selected && selected.name === name
+        ? selected
+        : matches.find((o) => o.name.toLowerCase() === name.toLowerCase()) ?? (source === "google" ? matches[0] : undefined);
+
+    if (pick?.report) return pick.report;
+    if (pick?.placeId) {
+      try {
+        const { data } = await postJson<{ place?: PlaceSignals }>("/api/places/details", {
+          placeId: pick.placeId,
+          sessionToken: sessionToken.current,
+        });
+        // A details call closes the billing session; the next search starts a new one.
+        sessionToken.current = null;
+        if (data?.place) return reportFromPlace(data.place, hero.report.liveLabel);
+      } catch {
+        /* fall through to the name-only estimate */
+      }
+    }
+    return estimateFor(pick?.name ?? name);
+  }
+
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const name = query.trim();
     if (!name) {
@@ -80,22 +175,16 @@ export function StoreReport({ intro }: { intro: ReactNode }) {
       return;
     }
     setOpen(false);
-    const store = selected && selected.name === name ? selected : stores.find((s) => s.name.toLowerCase() === name.toLowerCase());
-    const data: ReportData = store
-      ? { storeName: store.name, score: store.score, missingSales: store.missingSales, supplierSavings: store.supplierSavings }
-      : estimateFor(name);
 
     timers.current.forEach(clearTimeout);
     setPhase("loading");
     setStep(0);
-    timers.current = [
-      window.setTimeout(() => setStep(1), STEP_MS),
-      window.setTimeout(() => setStep(2), STEP_MS * 2),
-      window.setTimeout(() => {
-        setReport(data);
-        setPhase("done");
-      }, STEP_MS * 3),
-    ];
+    timers.current = [window.setTimeout(() => setStep(1), STEP_MS), window.setTimeout(() => setStep(2), STEP_MS * 2)];
+
+    // Run the lookup alongside the loading animation; show the result once both are done.
+    const [data] = await Promise.all([buildReport(name), new Promise((r) => setTimeout(r, STEP_MS * 3))]);
+    setReport(data);
+    setPhase("done");
   }
 
   const showList = open && matches.length > 0;
@@ -111,7 +200,11 @@ export function StoreReport({ intro }: { intro: ReactNode }) {
         <div className="relative rounded-[28px] border border-ink/10 bg-white p-2 shadow-[0_2px_4px_rgb(15_26_20/0.04),0_16px_40px_-12px_rgb(43_89_255/0.25)] focus-within:border-brand/50 focus-within:ring-4 focus-within:ring-brand/15 sm:rounded-full">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/45" aria-hidden="true" />
+              {isSearching ? (
+                <Loader2 className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 animate-spin text-ink/45" aria-hidden="true" />
+              ) : (
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/45" aria-hidden="true" />
+              )}
               <input
                 ref={inputRef}
                 id={`${uid}-input`}
@@ -154,24 +247,32 @@ export function StoreReport({ intro }: { intro: ReactNode }) {
             hidden={!showList}
             className="absolute left-0 right-0 top-full z-20 mt-2 max-h-72 overflow-auto rounded-2xl border border-ink/10 bg-white p-1.5 text-left shadow-lift"
           >
-            {matches.map((s, i) => (
+            {matches.map((o, i) => (
               <li
-                key={s.id}
+                key={o.id}
                 id={optId(i)}
                 role="option"
                 aria-selected={i === active}
                 // mousedown (not click) so it fires before the input's blur closes the list
                 onMouseDown={(e) => {
                   e.preventDefault();
-                  choose(s);
+                  choose(o);
                 }}
                 onMouseEnter={() => setActive(i)}
-                className={`cursor-pointer rounded-xl px-3 py-2 ${i === active ? "bg-cream" : ""}`}
+                className={`flex cursor-pointer items-start gap-2.5 rounded-xl px-3 py-2 ${i === active ? "bg-cream" : ""}`}
               >
-                <span className="font-medium">{s.name}</span>
-                <span className="ml-2 text-sm text-ink/65">{s.city}</span>
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-ink/45" aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="block truncate font-medium">{o.name}</span>
+                  <span className="block truncate text-sm text-ink/65">{o.sub}</span>
+                </span>
               </li>
             ))}
+            {source === "google" && (
+              <li role="presentation" className="px-3 pb-1 pt-2 text-right text-[11px] text-ink/50">
+                Results from Google
+              </li>
+            )}
           </ul>
         </div>
         {error ? (
@@ -185,29 +286,11 @@ export function StoreReport({ intro }: { intro: ReactNode }) {
         )}
       </form>
 
-      {/* Phone sits on a soft green stage; floating chips echo the report on wide screens. */}
-      <div className="relative mt-14 md:mt-20">
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 top-[38%] rounded-t-[32px] bg-gradient-to-br from-brand-dark via-brand to-[#C9D6FF]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute left-[6%] top-[52%] hidden rounded-2xl bg-white/95 px-4 py-3 shadow-lift backdrop-blur lg:block"
-        >
-          <p className="text-xs font-medium text-ink/60">Online orders this week</p>
-          <p className="font-display text-2xl font-semibold tracking-[-0.03em]">+142</p>
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute right-[6%] top-[66%] hidden rounded-2xl bg-white/95 px-4 py-3 shadow-lift backdrop-blur lg:block"
-        >
-          <p className="text-xs font-medium text-ink/60">Cheaper supplier found</p>
-          <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-brand-dark">−11% on eggs</p>
-        </div>
-        <div className="relative pb-10 md:pb-14">
-          <ReportPhone phase={phase} step={step} report={report} />
-        </div>
+      <ReportCard phase={phase} step={step} report={report} />
+
+      {/* What the platform does, on the brand-blue stage. */}
+      <div className="mt-14 rounded-[32px] bg-gradient-to-br from-brand-dark via-brand to-[#C9D6FF] p-3 sm:p-4 md:mt-20 md:p-6">
+        <PlatformPanels />
       </div>
     </div>
   );
