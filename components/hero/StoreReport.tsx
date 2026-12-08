@@ -108,7 +108,7 @@ export function StoreReport({ intro }: { intro: ReactNode }) {
         <label htmlFor={`${uid}-input`} className="sr-only">
           {hero.searchLabel}
         </label>
-        <div className="relative rounded-[28px] border border-ink/10 bg-white p-2 shadow-[0_2px_4px_rgb(15_26_20/0.04),0_16px_40px_-12px_rgb(47_125_79/0.28)] focus-within:border-leaf/50 focus-within:ring-4 focus-within:ring-leaf/15 sm:rounded-full">
+        <div className="relative rounded-[28px] border border-ink/10 bg-white p-2 shadow-[0_2px_4px_rgb(15_26_20/0.04),0_16px_40px_-12px_rgb(43_89_255/0.25)] focus-within:border-brand/50 focus-within:ring-4 focus-within:ring-brand/15 sm:rounded-full">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/45" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function StoreReport({ intro }: { intro: ReactNode }) {
       <div className="relative mt-14 md:mt-20">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 top-[38%] rounded-t-[32px] bg-gradient-to-br from-leaf via-[#3C9A63] to-[#BFE8CF]"
+          className="absolute inset-x-0 bottom-0 top-[38%] rounded-t-[32px] bg-gradient-to-br from-brand-dark via-brand to-[#C9D6FF]"
         />
         <div
           aria-hidden="true"
@@ -203,7 +203,7 @@ export function StoreReport({ intro }: { intro: ReactNode }) {
           className="absolute right-[6%] top-[66%] hidden rounded-2xl bg-white/95 px-4 py-3 shadow-lift backdrop-blur lg:block"
         >
           <p className="text-xs font-medium text-ink/60">Cheaper supplier found</p>
-          <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-leaf-dark">−11% on eggs</p>
+          <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-brand-dark">−11% on eggs</p>
         </div>
         <div className="relative pb-10 md:pb-14">
           <ReportPhone phase={phase} step={step} report={report} />

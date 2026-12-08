@@ -15,13 +15,13 @@ export function HowItWorks() {
         {/* dashed connector: vertical on mobile, horizontal on desktop */}
         <span
           aria-hidden="true"
-          className="absolute bottom-8 left-7 top-8 border-l-2 border-dashed border-leaf/40 md:bottom-auto md:left-[16.66%] md:right-[16.66%] md:top-7 md:border-l-0 md:border-t-2"
+          className="absolute bottom-8 left-7 top-8 border-l-2 border-dashed border-brand/40 md:bottom-auto md:left-[16.66%] md:right-[16.66%] md:top-7 md:border-l-0 md:border-t-2"
         />
         <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
         {howItWorks.steps.map((s, i) => (
           <li key={s.title}>
             <Reveal delay={i * 0.1} className="relative flex gap-5 md:flex-col md:items-center md:text-center">
-              <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-leaf font-display text-2xl font-semibold text-white ring-8 ring-white">
+              <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand font-display text-2xl font-semibold text-white ring-8 ring-white">
                 {i + 1}
               </span>
               <div>

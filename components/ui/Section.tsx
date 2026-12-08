@@ -26,8 +26,8 @@ export function Section({
   );
 }
 
-export function Eyebrow({ children, tone = "leaf" }: { children: ReactNode; tone?: "leaf" | "slate" | "light" }) {
-  const color = { leaf: "text-leaf", slate: "text-slate-blue", light: "text-leaf-light" }[tone];
+export function Eyebrow({ children, tone = "brand" }: { children: ReactNode; tone?: "brand" | "slate" | "light" }) {
+  const color = { brand: "text-brand", slate: "text-navy", light: "text-brand-light" }[tone];
   return <p className={`mb-3 text-sm font-semibold uppercase tracking-[0.14em] ${color}`}>{children}</p>;
 }
 

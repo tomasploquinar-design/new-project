@@ -93,7 +93,7 @@ export function PriceCompareDemo() {
           ].map(({ icon: Icon, label, active }) => (
             <div
               key={label}
-              className={`mb-1 flex items-center gap-2 rounded-lg px-2.5 py-2 ${active ? "bg-slate-blue text-white" : "text-ink/70"}`}
+              className={`mb-1 flex items-center gap-2 rounded-lg px-2.5 py-2 ${active ? "bg-navy text-white" : "text-ink/70"}`}
             >
               <Icon className="h-4 w-4" />
               {label}
@@ -118,7 +118,7 @@ export function PriceCompareDemo() {
               />
             </div>
             <p className="flex items-center gap-1.5 text-xs text-ink/65">
-              <span className="h-2 w-2 rounded-full bg-leaf animate-pulse-dot" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-brand animate-pulse-dot" aria-hidden="true" />
               {operate.demo.lastSynced}
             </p>
           </div>
@@ -132,7 +132,7 @@ export function PriceCompareDemo() {
                   aria-pressed={category === c}
                   onClick={() => setCategory(c)}
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                    category === c ? "bg-slate-blue text-white" : "border border-ink/15 bg-white text-ink/80 hover:border-slate-blue"
+                    category === c ? "bg-navy text-white" : "border border-ink/15 bg-white text-ink/80 hover:border-navy"
                   }`}
                 >
                   {c}
@@ -149,7 +149,7 @@ export function PriceCompareDemo() {
                   aria-describedby={`${uid}-hint`}
                   className="peer sr-only"
                 />
-                <span className="h-5 w-9 rounded-full bg-ink/25 transition-colors peer-checked:bg-leaf peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-citrus" />
+                <span className="h-5 w-9 rounded-full bg-ink/25 transition-colors peer-checked:bg-brand peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-citrus" />
                 <span className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4" />
               </span>
               {operate.demo.contractToggle}
@@ -190,7 +190,7 @@ export function PriceCompareDemo() {
                           disabled={!canSwitch}
                           onChange={() => toggleRow(sku.id)}
                           aria-label={`Switch ${sku.name} to the best price`}
-                          className="h-4 w-4 accent-[#2F7D4F]"
+                          className="h-4 w-4 accent-[#2B59FF]"
                         />
                       </td>
                       <th scope="row" className="px-3 py-2.5 font-medium">
@@ -216,7 +216,7 @@ export function PriceCompareDemo() {
                                   blocked
                                     ? "text-ink/55 line-through"
                                     : isBest
-                                      ? "bg-leaf/15 font-semibold text-leaf-dark"
+                                      ? "bg-brand/15 font-semibold text-brand-dark"
                                       : ""
                                 }`}
                                 title={blocked ? "Would break supply agreement minimums" : undefined}
@@ -231,7 +231,7 @@ export function PriceCompareDemo() {
                       <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
                         <span className={canSwitch ? "rounded bg-citrus/20 px-1.5 py-0.5" : ""}>{money.format(best.price)}</span>
                       </td>
-                      <td className={`px-3 py-2.5 text-right tabular-nums ${canSwitch ? "font-semibold text-leaf-dark" : "text-ink/70"}`}>
+                      <td className={`px-3 py-2.5 text-right tabular-nums ${canSwitch ? "font-semibold text-brand-dark" : "text-ink/70"}`}>
                         {canSwitch ? money.format(best.savings) : "Best already"}
                       </td>
                     </tr>
@@ -249,7 +249,7 @@ export function PriceCompareDemo() {
           </div>
 
           <div
-            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-blue px-4 py-3 text-white"
+            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy px-4 py-3 text-white"
             aria-live="polite"
           >
             <p className="text-sm md:text-base">
@@ -262,7 +262,7 @@ export function PriceCompareDemo() {
               type="button"
               onClick={() => setSentKey(inputsKey)}
               disabled={rows.length === 0}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-blue hover:bg-cream disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-navy hover:bg-cream disabled:opacity-60"
             >
               <Bot className="h-4 w-4" aria-hidden="true" />
               {operate.demo.agentButton}
@@ -272,7 +272,7 @@ export function PriceCompareDemo() {
           {sent && (
             <div className="mt-3 rounded-xl border border-ink/10 bg-white p-4" role="status">
               <p className="flex items-center gap-2 text-sm font-semibold">
-                <Bot className="h-4 w-4 text-slate-blue" aria-hidden="true" />
+                <Bot className="h-4 w-4 text-navy" aria-hidden="true" />
                 {operate.demo.agentDone}
               </p>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

@@ -28,7 +28,7 @@ export function OperateDeepDive() {
           const Icon = icons[i];
           return (
             <Reveal key={f.title} delay={i * 0.08} className="rounded-2xl border border-cream/15 bg-cream/[0.04] p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-blue">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand">
                 <Icon className="h-5 w-5 text-white" aria-hidden="true" />
               </span>
               <h3 className="mt-5 font-display text-2xl font-semibold">{f.title}</h3>
@@ -38,7 +38,7 @@ export function OperateDeepDive() {
         })}
       </div>
       <p className="mt-8 flex items-center gap-2 text-sm text-cream/80">
-        <Handshake className="h-4 w-4 text-slate-blue-light" aria-hidden="true" />
+        <Handshake className="h-4 w-4 text-navy-light" aria-hidden="true" />
         {operate.note}
       </p>
     </Section>

@@ -7,7 +7,7 @@ export function StorefrontMini() {
       aria-label="Online storefront with categories and a pickup order button"
       className="overflow-hidden rounded-xl border border-ink/10 bg-white"
     >
-      <div className="flex items-center justify-between bg-leaf px-3 py-2 text-xs font-semibold text-white">
+      <div className="flex items-center justify-between bg-brand px-3 py-2 text-xs font-semibold text-white">
         <span>Hilltop Market</span>
         <span className="rounded-full bg-white/20 px-2 py-0.5">Order pickup</span>
       </div>
@@ -42,7 +42,7 @@ export function PriceTableMini() {
       aria-label="Price comparison table showing a lower best price for eggs, milk and canola oil"
       className="overflow-hidden rounded-xl border border-ink/10 bg-white text-[11px]"
     >
-      <div className="grid grid-cols-[1.6fr_1fr_1fr] bg-slate-blue px-3 py-2 font-semibold text-white">
+      <div className="grid grid-cols-[1.6fr_1fr_1fr] bg-navy px-3 py-2 font-semibold text-white">
         <span>Item</span>
         <span className="text-right">Current</span>
         <span className="text-right">Best</span>
@@ -52,7 +52,7 @@ export function PriceTableMini() {
           <span className="font-medium">{n}</span>
           <span className="text-right text-ink/60 line-through">{a}</span>
           <span className="text-right">
-            <span className="rounded bg-leaf/15 px-1.5 py-0.5 font-semibold text-leaf-dark">{b}</span>
+            <span className="rounded bg-brand/15 px-1.5 py-0.5 font-semibold text-brand-dark">{b}</span>
           </span>
         </div>
       ))}

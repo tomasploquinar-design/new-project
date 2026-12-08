@@ -2,7 +2,7 @@ import { testimonials } from "@/content/home";
 import { IllustrativeLabel } from "@/components/ui/Badges";
 import { Eyebrow, H2, Section } from "@/components/ui/Section";
 
-const avatarTones = ["bg-leaf text-white", "bg-slate-blue text-white", "bg-wheat text-ink", "bg-citrus text-ink"];
+const avatarTones = ["bg-brand text-white", "bg-navy text-white", "bg-wheat text-ink", "bg-citrus text-ink"];
 
 function initials(name: string) {
   return name

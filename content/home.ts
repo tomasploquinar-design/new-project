@@ -100,11 +100,24 @@ export const cta = {
 export const hero = {
   rating: {
     score: "4.9",
-    label: "from independent grocers",
+    label: "from independent retailers",
     placeholder: true, // TODO: replace with a real, sourced rating
   } satisfies Rating,
-  title: "The AI platform independent grocers use to grow sales and protect margins.",
-  sub: "Win online orders back from the big chains — and stop overpaying your suppliers. One platform, built for your store.",
+  titleLead: "The AI platform for",
+  /** Typewriter sequence — every type of independent food retailer we serve. */
+  storeTypes: [
+    "independent grocers",
+    "supermarkets",
+    "natural food stores",
+    "specialty food shops",
+    "bakeries",
+    "butcher shops",
+    "delis",
+    "food co-ops",
+    "corner markets",
+    "farm stores",
+  ],
+  sub: "Sell more online and buy smarter from your suppliers — in one simple platform.",
   searchLabel: "Search your store name",
   searchPlaceholder: "e.g. Hilltop Market",
   fine: "Free. Takes 30 seconds. No credit card.",

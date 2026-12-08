@@ -19,12 +19,12 @@ function MenuColumn({
 }: {
   title: string;
   items: NavItem[];
-  accent: "leaf" | "slate";
+  accent: "brand" | "slate";
   onNavigate: () => void;
 }) {
   return (
     <div>
-      <p className={`mb-2 px-3 text-xs font-semibold uppercase tracking-[0.14em] ${accent === "leaf" ? "text-leaf" : "text-slate-blue"}`}>
+      <p className={`mb-2 px-3 text-xs font-semibold uppercase tracking-[0.14em] ${accent === "brand" ? "text-brand" : "text-navy"}`}>
         {title}
       </p>
       <ul>
@@ -102,7 +102,7 @@ export function Nav() {
               className="absolute left-0 top-full mt-2 w-[620px] rounded-2xl border border-ink/10 bg-white p-4 shadow-lift"
             >
               <div className="grid grid-cols-2 gap-4">
-                <MenuColumn title={nav.grow.title} items={nav.grow.items} accent="leaf" onNavigate={() => setProductOpen(false)} />
+                <MenuColumn title={nav.grow.title} items={nav.grow.items} accent="brand" onNavigate={() => setProductOpen(false)} />
                 <MenuColumn title={nav.operate.title} items={nav.operate.items} accent="slate" onNavigate={() => setProductOpen(false)} />
               </div>
             </div>
@@ -152,7 +152,7 @@ export function Nav() {
             </button>
           </div>
           <div className="flex-1 space-y-6 px-2 py-6">
-            <MenuColumn title={nav.grow.title} items={nav.grow.items} accent="leaf" onNavigate={closeDrawer} />
+            <MenuColumn title={nav.grow.title} items={nav.grow.items} accent="brand" onNavigate={closeDrawer} />
             <MenuColumn title={nav.operate.title} items={nav.operate.items} accent="slate" onNavigate={closeDrawer} />
             <ul className="border-t border-ink/10 pt-4">
               {nav.links.map((l) => (

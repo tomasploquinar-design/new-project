@@ -2,23 +2,23 @@
 
 @theme {
   /* Brand palette */
-  --color-ink: #0f1a14;
-  --color-cream: #f5f6f4; /* neutral mist: panels, cards, phone screens. Page background is white. */
-  --color-leaf: #2f7d4f;
-  --color-leaf-dark: #23603c;
-  --color-leaf-light: #8fd3a8; /* leaf for text on ink backgrounds */
+  --color-ink: #0e1424; /* blue-black */
+  --color-cream: #f4f6fb; /* neutral mist: panels, cards, phone screens. Page background is white. */
+  --color-brand: #2b59ff; /* primary blue / GROW pillar */
+  --color-brand-dark: #1d3fcc; /* buttons and text on white (~8:1 with white) */
+  --color-brand-light: #9db4ff; /* blue for text on ink backgrounds */
   --color-citrus: #ff6b2c;
   --color-citrus-dark: #e85a1d;
   --color-wheat: #e9d8a6;
-  --color-slate-blue: #2b4c7e;
-  --color-slate-blue-light: #a9c3ea; /* slate-blue for text on ink backgrounds */
+  --color-navy: #16245c; /* OPERATE pillar */
+  --color-navy-light: #b9c4ee; /* navy for text on ink backgrounds */
 
   /* Fonts (CSS variables set by next/font in app/layout.tsx) */
   --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(15 26 20 / 0.04), 0 6px 20px -10px rgb(15 26 20 / 0.10);
-  --shadow-lift: 0 2px 4px rgb(15 26 20 / 0.05), 0 24px 48px -16px rgb(15 26 20 / 0.22);
+  --shadow-soft: 0 1px 2px rgb(14 20 36 / 0.04), 0 6px 20px -10px rgb(14 20 36 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(14 20 36 / 0.05), 0 24px 48px -16px rgb(14 20 36 / 0.22);
 }
 
 html {
@@ -61,7 +61,7 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(15 26 20 / 0.6);
+  background: rgb(14 20 36 / 0.6);
   backdrop-filter: blur(2px);
 }
 

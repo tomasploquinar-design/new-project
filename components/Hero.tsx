@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import { hero } from "@/content/home";
 import { IllustrativeLabel } from "@/components/ui/Badges";
 import { StoreReport } from "./hero/StoreReport";
+import { Typewriter } from "./hero/Typewriter";
 
 export function Hero() {
   const { rating } = hero;
@@ -17,8 +18,13 @@ export function Hero() {
         <span>{rating.label}</span>
         {rating.placeholder && <IllustrativeLabel />}
       </p>
-      <h1 className="mt-6 font-display text-[42px] font-semibold leading-[1.02] tracking-[-0.045em] text-ink sm:text-[56px] lg:text-[76px] xl:text-[84px]">
-        {hero.title}
+      <h1 className="mt-6 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-[56px] lg:text-[76px] xl:text-[88px]">
+        {hero.titleLead}
+        {/* Fixed-height line so the changing word never shifts the layout. */}
+        <span className="block min-h-[2.2em] text-brand-dark sm:min-h-[1.1em] sm:whitespace-nowrap">
+          <Typewriter words={hero.storeTypes} />
+        </span>
+        <span className="sr-only"> independent food retailers: {hero.storeTypes.join(", ")}.</span>
       </h1>
       <p className="mx-auto mt-6 max-w-[620px] text-lg text-ink/70 md:text-xl">{hero.sub}</p>
     </div>

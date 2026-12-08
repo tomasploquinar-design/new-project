@@ -6,8 +6,8 @@ import { btn } from "@/components/ui/styles";
 
 export function PricingTeaser() {
   const cols = [
-    { name: pillars.grow.name, bullets: pricing.growBullets, color: "text-leaf-dark", check: "text-leaf" },
-    { name: pillars.operate.name, bullets: pricing.operateBullets, color: "text-slate-blue", check: "text-slate-blue" },
+    { name: pillars.grow.name, bullets: pricing.growBullets, color: "text-brand-dark", check: "text-brand" },
+    { name: pillars.operate.name, bullets: pricing.operateBullets, color: "text-navy", check: "text-navy" },
   ];
   return (
     <Section id="pricing" tone="cream" labelledBy="pricing-title">

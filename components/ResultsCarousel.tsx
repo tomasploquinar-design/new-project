@@ -87,7 +87,7 @@ export function ResultsCarousel() {
             <div className="flex items-center justify-between gap-2">
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                  r.pillar === "grow" ? "bg-leaf/10 text-leaf-dark" : "bg-slate-blue/10 text-slate-blue"
+                  r.pillar === "grow" ? "bg-brand/10 text-brand-dark" : "bg-navy/10 text-navy"
                 }`}
               >
                 {r.pillar === "grow" ? "Grow" : "Operate"}
@@ -102,7 +102,7 @@ export function ResultsCarousel() {
                 {r.city} · {r.owner}
               </p>
               {r.storyHref && (
-                <a href={r.storyHref} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-leaf-dark hover:underline">
+                <a href={r.storyHref} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-dark hover:underline">
                   Read the story <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   <span className="sr-only">of {r.store}</span>
                 </a>

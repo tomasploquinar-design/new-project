@@ -19,7 +19,7 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
 function grade(score: number) {
   if (score < 45) return { label: "Needs work", color: "#C2410C", track: "#FDE3D6" };
   if (score < 70) return { label: "Fair", color: "#B7791F", track: "#FBEFD3" };
-  return { label: "Strong", color: "#2F7D4F", track: "#DCEFE2" };
+  return { label: "Strong", color: "#1D3FCC", track: "#DCE4FF" };
 }
 
 function Gauge({ score }: { score: number }) {
@@ -74,7 +74,7 @@ export function ReportPhone({ phase, step, report }: { phase: "idle" | "loading"
                   {hero.loadingSteps.map((s, i) => (
                     <li key={s} className={`flex items-center gap-2 text-sm ${i > step ? "text-ink/65" : "text-ink"}`}>
                       {i < step ? (
-                        <Check className="h-4 w-4 text-leaf" aria-hidden="true" />
+                        <Check className="h-4 w-4 text-brand" aria-hidden="true" />
                       ) : i === step ? (
                         <Loader2 className="h-4 w-4 animate-spin text-citrus-dark" aria-hidden="true" />
                       ) : (
@@ -114,7 +114,7 @@ export function ReportPhone({ phase, step, report }: { phase: "idle" | "loading"
                 </div>
                 <div className="mt-2 rounded-2xl bg-white px-3 py-2.5 shadow-soft">
                   <p className="text-xs text-ink/70">{r.savingsLabel}</p>
-                  <p className="font-display text-xl font-semibold text-leaf sm:text-2xl">{usd.format(report.supplierSavings)}/mo</p>
+                  <p className="font-display text-xl font-semibold text-brand sm:text-2xl">{usd.format(report.supplierSavings)}/mo</p>
                 </div>
 
                 <div className="mt-2 rounded-2xl bg-white px-3 py-2.5 shadow-soft">
@@ -122,7 +122,7 @@ export function ReportPhone({ phase, step, report }: { phase: "idle" | "loading"
                   <ol className="mt-1 space-y-0.5 text-[12px] leading-snug sm:text-[13px]">
                     {r.fixes.map((f, i) => (
                       <li key={f} className="flex gap-2">
-                        <span className="font-semibold text-leaf">{i + 1}.</span>
+                        <span className="font-semibold text-brand">{i + 1}.</span>
                         {f}
                       </li>
                     ))}

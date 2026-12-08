@@ -32,22 +32,22 @@ function SerpMockup({ label }: { label: string }) {
           <path d="M120 0 L150 128" stroke="#fff" strokeWidth="7" />
           <path d="M290 0 L270 128" stroke="#fff" strokeWidth="5" />
         </svg>
-        <span className="absolute left-[44%] top-[22%] flex h-8 w-8 items-center justify-center rounded-full bg-leaf text-white shadow-soft">
+        <span className="absolute left-[44%] top-[22%] flex h-8 w-8 items-center justify-center rounded-full bg-brand text-white shadow-soft">
           <MapPin className="h-4 w-4" aria-hidden="true" />
         </span>
         <span className="absolute left-[18%] top-[58%] h-3 w-3 rounded-full bg-ink/30" />
         <span className="absolute left-[74%] top-[48%] h-3 w-3 rounded-full bg-ink/30" />
       </div>
       <ul className="mt-3 divide-y divide-ink/10 text-sm">
-        <li className="flex items-start justify-between gap-3 rounded-lg bg-leaf/10 px-2 py-2.5">
+        <li className="flex items-start justify-between gap-3 rounded-lg bg-brand/10 px-2 py-2.5">
           <div>
             <p className="font-semibold">Hilltop Market</p>
             <p className="flex items-center gap-1 text-ink/70">
               4.8 <Star className="h-3 w-3 fill-citrus text-citrus" aria-hidden="true" /> · Grocery · 0.4 mi
             </p>
-            <p className="text-leaf">Open · Order pickup & delivery</p>
+            <p className="text-brand">Open · Order pickup & delivery</p>
           </div>
-          <span className="rounded-full bg-leaf px-2 py-0.5 text-xs font-semibold text-white">#1</span>
+          <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-white">#1</span>
         </li>
         {["Other grocery · 1.8 mi", "Supercenter · 3.2 mi"].map((t) => (
           <li key={t} className="px-2 py-2.5 text-ink/55">
@@ -68,7 +68,7 @@ function CartMockup({ label }: { label: string }) {
   ];
   return (
     <div role="img" aria-label={label} className={`${panel} mx-auto w-full max-w-[460px] overflow-hidden`}>
-      <div className="flex items-center justify-between bg-leaf px-4 py-3 text-white">
+      <div className="flex items-center justify-between bg-brand px-4 py-3 text-white">
         <span className="font-display text-lg font-semibold">Hilltop Market</span>
         <span className="flex items-center gap-1 text-sm"><ShoppingCart className="h-4 w-4" aria-hidden="true" /> 3</span>
       </div>
@@ -89,7 +89,7 @@ function CartMockup({ label }: { label: string }) {
           ))}
         </ul>
         <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs font-semibold">
-          <span className="rounded-lg border-2 border-leaf bg-leaf/5 py-2 text-leaf">Pickup · 4–5 PM</span>
+          <span className="rounded-lg border-2 border-brand bg-brand/5 py-2 text-brand">Pickup · 4–5 PM</span>
           <span className="rounded-lg border border-ink/15 py-2 text-ink/70">Delivery · flat fee</span>
         </div>
         <div className="mt-3 rounded-full bg-citrus py-2.5 text-center text-sm font-semibold text-ink">Checkout · $15.48</div>
@@ -103,16 +103,16 @@ function AppMockup({ label }: { label: string }) {
     <PhoneFrame label={label} className="max-w-[260px]">
       <div className="flex items-center justify-between px-4 pt-3">
         <span className="font-display text-base font-semibold">Hilltop</span>
-        <span className="h-7 w-7 rounded-full bg-leaf/15" />
+        <span className="h-7 w-7 rounded-full bg-brand/15" />
       </div>
-      <div className="mx-3 mt-3 rounded-2xl bg-leaf p-3 text-white">
+      <div className="mx-3 mt-3 rounded-2xl bg-brand p-3 text-white">
         <p className="text-[11px] uppercase tracking-wider opacity-80">Digital coupon</p>
         <p className="font-display text-xl font-semibold">$2 off produce</p>
         <p className="mt-1 text-[11px] opacity-90">Clipped · use at register or online</p>
       </div>
       <div className="mx-3 mt-3 grid grid-cols-2 gap-2 text-[11px] font-semibold">
         <div className="flex flex-col gap-1 rounded-xl bg-white p-2.5 shadow-soft">
-          <Newspaper className="h-4 w-4 text-slate-blue" aria-hidden="true" /> Weekly ad
+          <Newspaper className="h-4 w-4 text-navy" aria-hidden="true" /> Weekly ad
         </div>
         <div className="flex flex-col gap-1 rounded-xl bg-white p-2.5 shadow-soft">
           <Repeat2 className="h-4 w-4 text-citrus-dark" aria-hidden="true" /> Reorder last
@@ -143,7 +143,7 @@ function SmsMockup({ label }: { label: string }) {
       <div className="mx-3 mt-2 max-w-[70%] rounded-2xl rounded-bl-sm bg-white p-3 text-[12px] text-ink/70 shadow-soft">
         You have 240 points · 60 more for $5 off
       </div>
-      <div className="ml-auto mr-3 mt-3 max-w-[60%] rounded-2xl rounded-br-sm bg-leaf p-3 text-[13px] text-white">
+      <div className="ml-auto mr-3 mt-3 max-w-[60%] rounded-2xl rounded-br-sm bg-brand p-3 text-[13px] text-white">
         Add 2 please!
       </div>
       <div className="mx-3 mt-2 max-w-[80%] rounded-2xl rounded-bl-sm bg-white p-3 text-[13px] shadow-soft">
@@ -164,15 +164,15 @@ function RoasMockup({ label }: { label: string }) {
           <p className="font-display text-4xl font-semibold">4.9×</p>
         </div>
         <div className="flex gap-1.5 text-[11px] font-semibold">
-          <span className="rounded-full bg-slate-blue/10 px-2 py-1 text-slate-blue">Google</span>
-          <span className="rounded-full bg-leaf/10 px-2 py-1 text-leaf">Meta</span>
+          <span className="rounded-full bg-navy/10 px-2 py-1 text-navy">Google</span>
+          <span className="rounded-full bg-brand/10 px-2 py-1 text-brand">Meta</span>
         </div>
       </div>
       <div className="mt-5 flex h-36 items-end gap-3 border-b border-ink/15 pb-1">
         {bars.map((b, i) => (
           <div key={months[i]} className="flex flex-1 flex-col items-center gap-1">
             <div
-              className={`w-full rounded-t-md ${i === bars.length - 1 ? "bg-leaf" : "bg-leaf/35"}`}
+              className={`w-full rounded-t-md ${i === bars.length - 1 ? "bg-brand" : "bg-brand/35"}`}
               style={{ height: `${(b / 5) * 128}px` }}
             />
           </div>

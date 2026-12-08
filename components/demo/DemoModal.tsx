@@ -96,7 +96,7 @@ function DemoForm({ titleId }: { titleId: string }) {
 
       {done ? (
         <div className="py-8 text-center" role="status">
-          <CheckCircle2 className="mx-auto h-12 w-12 text-leaf" aria-hidden="true" />
+          <CheckCircle2 className="mx-auto h-12 w-12 text-brand" aria-hidden="true" />
           <h2 id={titleId} className="mt-4 font-display text-2xl font-semibold">
             {demoForm.success}
           </h2>
@@ -158,7 +158,7 @@ function DemoForm({ titleId }: { titleId: string }) {
                 {demoForm.interests.map((opt, i) => (
                   <label
                     key={opt}
-                    className="flex cursor-pointer items-center justify-center rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-[15px] font-medium has-[:checked]:border-leaf has-[:checked]:bg-leaf has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-citrus"
+                    className="flex cursor-pointer items-center justify-center rounded-xl border border-ink/20 bg-white px-3 py-2.5 text-[15px] font-medium has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-citrus"
                   >
                     <input
                       type="radio"

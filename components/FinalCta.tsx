@@ -7,7 +7,7 @@ import { btn } from "@/components/ui/styles";
 export function FinalCta() {
   const l = finalCta.loyalty;
   return (
-    <section aria-labelledby="final-title" className="bg-leaf py-16 text-white md:py-24">
+    <section aria-labelledby="final-title" className="bg-brand py-16 text-white md:py-24">
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
           <h2 id="final-title" className="font-display text-[40px] font-semibold leading-[1.05] tracking-tight md:text-6xl">
@@ -33,7 +33,7 @@ export function FinalCta() {
               </div>
               <div className="mt-3 grid grid-cols-10 gap-1">
                 {Array.from({ length: 10 }, (_, i) => (
-                  <span key={i} className={`aspect-square rounded-full ${i < 8 ? "bg-leaf-light" : "border border-cream/30"}`} />
+                  <span key={i} className={`aspect-square rounded-full ${i < 8 ? "bg-brand-light" : "border border-cream/30"}`} />
                 ))}
               </div>
             </div>

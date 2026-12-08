@@ -6,8 +6,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PriceTableMini, StorefrontMini } from "@/components/mockups/PillarMockups";
 
 const accents = {
-  grow: { bar: "bg-leaf", chip: "bg-leaf/10 text-leaf-dark", link: "text-leaf-dark", soft: "bg-leaf/5" },
-  operate: { bar: "bg-slate-blue", chip: "bg-slate-blue/10 text-slate-blue", link: "text-slate-blue", soft: "bg-slate-blue/5" },
+  grow: { bar: "bg-brand", chip: "bg-brand/10 text-brand-dark", link: "text-brand-dark", soft: "bg-brand/5" },
+  operate: { bar: "bg-navy", chip: "bg-navy/10 text-navy", link: "text-navy", soft: "bg-navy/5" },
 };
 
 export function Pillars() {
