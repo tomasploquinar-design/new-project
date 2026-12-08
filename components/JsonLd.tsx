@@ -20,7 +20,13 @@ export function JsonLd() {
         operatingSystem: "Web, iOS, Android",
         description: site.description,
         publisher: { "@id": `${site.url}/#org` },
-        // TODO: add `offers` with the real price once {{PRICE}} is set. Do not add aggregateRating until ratings are real.
+        offers: {
+          "@type": "Offer",
+          price: "199",
+          priceCurrency: "USD",
+          priceSpecification: { "@type": "UnitPriceSpecification", price: "199", priceCurrency: "USD", unitCode: "MON" },
+        },
+        // Do not add aggregateRating until ratings are real.
       },
       {
         "@type": "FAQPage",

@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Boxes, LayoutGrid, RefreshCw, Search, Store, Truck } from "lucide-react";
+import { BarChart3, Bot, Boxes, LayoutGrid, RefreshCw, Search, Store, Truck } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { operate } from "@/content/home";
 import { categories, skus, suppliers, type Category, type SkuPrice, type SupplierId } from "@/data/supplier-prices";
@@ -40,6 +40,26 @@ export function PriceCompareDemo() {
     0,
   );
 
+  // The agent's draft: one order per supplier, using the chosen source for each item.
+  const orders = suppliers
+    .map((s) => {
+      const lines = rows.filter(({ sku, best }) => {
+        const chosen = best.id !== "current" && !excluded.has(sku.id) ? best.id : "current";
+        return chosen === s.id;
+      });
+      const total = lines.reduce((sum, { sku, best }) => {
+        const chosen = best.id !== "current" && !excluded.has(sku.id) ? best.price : (sku.prices.current ?? 0);
+        return sum + chosen * sku.casesPerWeek;
+      }, 0);
+      return { supplier: s, items: lines.length, total };
+    })
+    .filter((o) => o.items > 0);
+
+  // Any change to the inputs clears the drafted orders.
+  const inputsKey = JSON.stringify([category, query, respect, [...excluded].sort()]);
+  const [sentKey, setSentKey] = useState<string | null>(null);
+  const sent = sentKey === inputsKey;
+
   const toggleRow = (id: string) =>
     setExcluded((prev) => {
       const next = new Set(prev);
@@ -55,7 +75,7 @@ export function PriceCompareDemo() {
         <span className="h-3 w-3 rounded-full bg-[#F87171]" aria-hidden="true" />
         <span className="h-3 w-3 rounded-full bg-[#FBBF24]" aria-hidden="true" />
         <span className="h-3 w-3 rounded-full bg-[#34D399]" aria-hidden="true" />
-        <span className="ml-3 text-xs font-medium text-ink/70">Retailer.com · Supplier Price Compare</span>
+        <span className="ml-3 text-xs font-medium text-ink/70">Retailer.com · Sourcing Agent</span>
         <span className="ml-auto rounded-full bg-cream px-2 py-0.5 text-[11px] font-semibold">{operate.demo.label}</span>
       </div>
 
@@ -65,7 +85,8 @@ export function PriceCompareDemo() {
           {[
             { icon: LayoutGrid, label: "Overview" },
             { icon: BarChart3, label: "Price compare", active: true },
-            { icon: RefreshCw, label: "Reorders" },
+            { icon: Bot, label: "Sourcing Agent" },
+            { icon: RefreshCw, label: "Orders" },
             { icon: Boxes, label: "Inventory" },
             { icon: Truck, label: "Suppliers" },
             { icon: Store, label: "Stores" },
@@ -232,13 +253,41 @@ export function PriceCompareDemo() {
             aria-live="polite"
           >
             <p className="text-sm md:text-base">
-              Switching the highlighted items saves{" "}
+              Switching saves{" "}
               <strong className="font-display text-xl md:text-2xl">{money0.format(weekly)}/week</strong>
               <span className="mx-1.5 opacity-70">·</span>
               <strong className="font-display text-xl md:text-2xl">{money0.format(weekly * 52)}/year</strong>
             </p>
-            <span className="text-xs opacity-80">{operate.demo.label}</span>
+            <button
+              type="button"
+              onClick={() => setSentKey(inputsKey)}
+              disabled={rows.length === 0}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-blue hover:bg-cream disabled:opacity-60"
+            >
+              <Bot className="h-4 w-4" aria-hidden="true" />
+              {operate.demo.agentButton}
+            </button>
           </div>
+
+          {sent && (
+            <div className="mt-3 rounded-xl border border-ink/10 bg-white p-4" role="status">
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                <Bot className="h-4 w-4 text-slate-blue" aria-hidden="true" />
+                {operate.demo.agentDone}
+              </p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {orders.map((o) => (
+                  <li key={o.supplier.id} className="rounded-lg bg-cream px-3 py-2 text-sm">
+                    <span className="block font-semibold">{o.supplier.label}</span>
+                    <span className="text-ink/70">
+                      {o.items} {o.items === 1 ? "item" : "items"} · {money0.format(o.total)}/wk
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-ink/65">{operate.demo.agentNote}</p>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -59,7 +59,7 @@ export interface Faq {
 }
 
 export const announcement = {
-  text: "New: Supplier Price Compare — see what you're overpaying on your next order",
+  text: "New: the Sourcing Agent — compare every supplier and place all your orders in one place",
   href: "#operate",
 };
 
@@ -78,10 +78,10 @@ export const nav = {
   operate: {
     title: "Run your store",
     items: [
-      { label: "Supplier Price Compare", href: "#operate", desc: "Every supplier, side by side", isNew: true },
-      { label: "Smart Reordering", href: "#operate-features", desc: "Order quantities from real demand" },
-      { label: "Inventory & Shrink", href: "#operate-features", desc: "Less waste, fewer stockouts" },
-      { label: "Margin Insights", href: "#operate-features", desc: "Find where margin leaks" },
+      { label: "Sourcing Agent", href: "#operate", desc: "Places all your orders for you", isNew: true },
+      { label: "Supplier Price Compare", href: "#operate", desc: "Every source, side by side" },
+      { label: "Central Ordering", href: "#operate-features", desc: "Every supplier, one screen" },
+      { label: "Smart Reordering", href: "#operate-features", desc: "Right quantities, less shrink" },
     ],
   },
   links: [
@@ -162,9 +162,9 @@ export const pillars = {
   },
   operate: {
     name: "Operate",
-    title: "Buy smarter on every order.",
-    body: "Compare every supplier's price on every item, reorder from real demand, and keep more of each dollar you sell.",
-    chips: ["Supplier price compare", "Smart reorders", "Less shrink", "Better margins"],
+    title: "One agent for all your ordering.",
+    body: "Your Sourcing Agent compares every supplier and places all your orders — from one screen.",
+    chips: ["Compare every source", "Agent-placed orders", "One central screen", "Better margins"],
     href: "#operate",
   },
 };
@@ -229,26 +229,29 @@ export const grow = {
 
 export const operate = {
   eyebrow: "Operate",
-  title: "Stop overpaying. Start ordering smarter.",
-  sub: "Your wholesaler, your DSD vendors and your local suppliers — every price, side by side, matched item for item.",
+  title: "Meet your Sourcing Agent.",
+  sub: "It compares every source for every item, then places all your orders for you — from one central screen.",
   demo: {
     label: "Demo data",
     lastSynced: "Last synced today, 6:02 AM",
     contractToggle: "Respect my supply agreement minimums",
     contractHint: "Greyed-out prices would put you under a committed volume with your primary wholesaler.",
+    agentButton: "Send orders with Sourcing Agent",
+    agentDone: "Sourcing Agent drafted these orders for your approval",
+    agentNote: "Demo — no orders are sent.",
   },
   features: [
     {
-      title: "All your suppliers, one catalog",
-      body: "We pull and match price lists from your wholesaler, DSD vendors and local suppliers — by UPC, pack size and unit cost.",
+      title: "Compare every source",
+      body: "Wholesaler, DSD vendors and local suppliers — matched item by item, so the best price is obvious.",
     },
     {
-      title: "Smart reordering",
-      body: "AI-suggested order quantities from sales velocity, seasonality, and stock on hand. Fewer stockouts, less shrink.",
+      title: "Order through the agent",
+      body: "Approve once. The agent sends each supplier its order — no calls, portals or emails.",
     },
     {
-      title: "Margin insights",
-      body: "See which categories are leaking margin and which price changes to make.",
+      title: "One central screen",
+      body: "Every order, delivery and invoice in one place, with reorder quantities suggested for you.",
     },
   ],
   note: "Works alongside your existing wholesaler relationship.",
@@ -314,8 +317,8 @@ export const founder = {
 export const pricing = {
   title: "Simple monthly pricing. No commissions. No long-term contracts.",
   growBullets: ["Website, ordering, app and loyalty included", "Flat courier fee per delivery — no order commissions"],
-  operateBullets: ["Unlimited suppliers and price lists", "Smart reorder suggestions for every department"],
-  priceSuffix: "/mo per store",
+  operateBullets: ["Sourcing Agent compares every supplier", "Place all your orders from one screen"],
+  priceSuffix: "/month",
   button: "See pricing",
   href: "#", // TODO: link to the pricing page
 };
@@ -338,6 +341,10 @@ export const faq = {
     {
       q: "How do you get supplier pricing?",
       a: "We import the price files and catalogs your suppliers already send you — EDI, spreadsheets, PDFs or portal exports — and match them by UPC and pack size. Your pricing stays private to your account.",
+    },
+    {
+      q: "Does the Sourcing Agent order without asking me?",
+      a: "No. The agent drafts each supplier's order and you approve it in one click. You can set items to auto-approve once you trust it.",
     },
     {
       q: "Which POS systems do you integrate with?",

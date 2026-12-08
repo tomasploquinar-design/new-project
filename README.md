@@ -29,7 +29,7 @@ Or from the CLI: `npx vercel` (preview) and `npx vercel --prod`.
 | Brand tokens: name, founder, price, phone, email, year, domain, login URL | `content/site.ts` |
 | All page copy, stats, case studies, testimonials, FAQ, nav and footer links | `content/home.ts` |
 | Store list for the hero "Free Store Report" typeahead | `data/stores.ts` |
-| SKUs, suppliers and prices for the Supplier Price Compare demo | `data/supplier-prices.ts` |
+| SKUs, suppliers and prices for the Sourcing Agent / price compare demo | `data/supplier-prices.ts` |
 | Colors, fonts, shadows (Tailwind theme tokens) | `app/globals.css` (`@theme`) |
 | Page title, description, OG/Twitter tags | `app/layout.tsx` |
 | OG share image | `app/opengraph-image.tsx` |
@@ -68,7 +68,6 @@ Every proof entry in `content/home.ts` has a `placeholder` flag. `placeholder: t
 
 ### Tokens (`content/site.ts`)
 - [ ] `{{FOUNDER_NAME}}`
-- [ ] `{{PRICE}}`
 - [ ] `{{PHONE}}`
 - [ ] `{{EMAIL}}`
 - [ ] `{{YEAR}}`
@@ -100,7 +99,7 @@ Every proof entry in `content/home.ts` has a `placeholder` flag. `placeholder: t
 
 ### SEO / structured data (`components/JsonLd.tsx`)
 - [ ] Organization: add `logo`, `sameAs` and `contactPoint`
-- [ ] SoftwareApplication: add `offers` once the price is set; add `aggregateRating` only when ratings are real
+- [ ] SoftwareApplication: `offers` is set to $199/month — keep it in sync with `site.price`; add `aggregateRating` only when ratings are real
 
 ### Demo data (fine to keep, but review)
 - [ ] `data/stores.ts` and `data/supplier-prices.ts` — fictional stores, suppliers and prices; labelled "Sample report" / "Demo data" in the UI
